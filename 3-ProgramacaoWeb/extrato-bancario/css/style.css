@@ -1,0 +1,506 @@
+/* ================================================
+   RESET E VARIÁVEIS CSS
+   ================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Cores Principais */
+    --primary-color: #2563eb;
+    --secondary-color: #1e40af;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+
+    /* Cores de Fundo */
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --header-bg: #1e293b;
+
+    /* Cores de Texto */
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-light: #cbd5e1;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    /* Espaçamentos */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Transições */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 350ms ease;
+}
+
+/* ================================================
+   ESTILOS GLOBAIS
+   ================================================ */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================
+   CONTAINER PRINCIPAL
+   ================================================ */
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ================================================
+   HEADER
+   ================================================ */
+
+.header {
+    background: linear-gradient(135deg, var(--header-bg) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+}
+
+.header-content {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: var(--text-light);
+    font-weight: 400;
+}
+
+/* ================================================
+   CARD DE SALDO
+   ================================================ */
+
+.saldo-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: var(--spacing-lg);
+    margin: var(--spacing-md);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeInUp 0.5s ease;
+}
+
+.saldo-content {
+    flex: 1;
+}
+
+.saldo-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.saldo-valor {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    letter-spacing: -1px;
+}
+
+.saldo-data {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+.saldo-icon {
+    opacity: 0.3;
+    margin-left: var(--spacing-md);
+}
+
+/* Skeleton Loading */
+.skeleton {
+    display: inline-block;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0.1) 25%,
+        rgba(255,255,255,0.2) 50%,
+        rgba(255,255,255,0.1) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    width: 200px;
+    height: 32px;
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ================================================
+   FILTROS
+   ================================================ */
+
+.filtros {
+    display: flex;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.filtros::-webkit-scrollbar {
+    display: none;
+}
+
+.filtro-btn {
+    padding: var(--spacing-xs) var(--spacing-md);
+    border: 1px solid #e2e8f0;
+    background-color: white;
+    color: var(--text-secondary);
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.filtro-btn:hover {
+    background-color: #f8fafc;
+    border-color: var(--primary-color);
+}
+
+.filtro-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* ================================================
+   TRANSAÇÕES
+   ================================================ */
+
+.transacoes-section {
+    padding: 0 var(--spacing-md) var(--spacing-xl);
+}
+
+.transacoes-titulo {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.transacoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+/* Card de Transação */
+.transacao-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    animation: fadeInUp 0.3s ease;
+}
+
+.transacao-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* Transação com valor alto (> R$ 5.000) */
+.transacao-card.valor-alto {
+    border-left: 4px solid var(--warning-color);
+    background: linear-gradient(to right, #fffbeb 0%, white 10%);
+}
+
+.transacao-card.valor-alto .transacao-valor {
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.transacao-card.valor-alto::after {
+    content: "⚠️";
+    font-size: 1.25rem;
+    margin-left: auto;
+}
+
+/* Icon */
+.transacao-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.5rem;
+}
+
+.transacao-icon.credito {
+    background-color: #d1fae5;
+    color: var(--success-color);
+}
+
+.transacao-icon.debito {
+    background-color: #fee2e2;
+    color: var(--danger-color);
+}
+
+/* Conteúdo */
+.transacao-content {
+    flex: 1;
+    min-width: 0; /* Para permitir text-overflow */
+}
+
+.transacao-descricao {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.transacao-data {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Valor */
+.transacao-valores {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.transacao-valor {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.transacao-valor.credito {
+    color: var(--success-color);
+}
+
+.transacao-valor.debito {
+    color: var(--danger-color);
+}
+
+.transacao-categoria {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ================================================
+   LOADING STATE
+   ================================================ */
+
+.loading {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto var(--spacing-md);
+    border: 4px solid #f3f4f6;
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ================================================
+   EMPTY STATE
+   ================================================ */
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: var(--text-secondary);
+}
+
+.empty-state svg {
+    margin: 0 auto var(--spacing-md);
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 1rem;
+}
+
+/* ================================================
+   FOOTER
+   ================================================ */
+
+.footer {
+    background-color: #f8fafc;
+    padding: var(--spacing-lg);
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ================================================
+   ANIMAÇÕES
+   ================================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================
+   RESPONSIVIDADE
+   ================================================ */
+
+/* Tablets e Desktop */
+@media (min-width: 768px) {
+    .container {
+        margin-top: var(--spacing-xl);
+        margin-bottom: var(--spacing-xl);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .header {
+        border-radius: 16px 16px 0 0;
+    }
+
+    .saldo-card {
+        margin: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+    }
+
+    .filtros {
+        justify-content: center;
+    }
+}
+
+/* Desktop grande */
+@media (min-width: 1024px) {
+    .transacao-card {
+        padding: var(--spacing-lg);
+    }
+
+    .transacao-descricao {
+        font-size: 1rem;
+    }
+
+    .transacao-valor {
+        font-size: 1.125rem;
+    }
+}
+
+/* Mobile pequeno */
+@media (max-width: 375px) {
+    .saldo-valor {
+        font-size: 1.5rem;
+    }
+
+    .transacao-card {
+        padding: var(--spacing-sm);
+    }
+
+    .transacao-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* ================================================
+   PERFORMANCE - Reduzir animações em low-end devices
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ================================================
+   DARK MODE (Opcional)
+   ================================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-light: #cbd5e1;
+    }
+
+    .transacao-card {
+        background-color: #1e293b;
+        border-color: #334155;
+    }
+
+    .filtro-btn {
+        background-color: #1e293b;
+        border-color: #334155;
+        color: var(--text-secondary);
+    }
+
+    .filtro-btn:hover {
+        background-color: #334155;
+    }
+}

@@ -1,0 +1,29 @@
+# Arquivos de documentação interna
+docs/*.md
+GUIA_RELATORIO.md
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Compilados
+target/
+build/
+*.class
+*.jar
+*.war
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporários
+*.tmp
+*.bak
+*~
